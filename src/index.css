@@ -1,0 +1,169 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: #FFF5B8;
+    color: #4A3B18;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  #scroll-container {
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* Subtle SVG Turbulence Mineral Texture Overlay (opacity 0.035) */
+.mineral-noise-bg {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.035'/%3E%3C/svg%3E");
+}
+
+/* Tactile Neo-Clay Press Feedback */
+.clay-interactive {
+  transition: transform 120ms cubic-bezier(0.32, 0.72, 0, 1), box-shadow 120ms cubic-bezier(0.32, 0.72, 0, 1);
+  will-change: transform, box-shadow;
+}
+
+.clay-interactive:active {
+  transform: translateY(2px) scale(0.985);
+}
+
+@keyframes novaFadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes novaShake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-5px);
+  }
+  40% {
+    transform: translateX(5px);
+  }
+  60% {
+    transform: translateX(-3px);
+  }
+  80% {
+    transform: translateX(3px);
+  }
+}
+
+.animate-fade-in-up {
+  animation: novaFadeInUp 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-shake {
+  animation: novaShake 340ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+/* Zero-Scroll 2-Column Puzzle Desktop Grid Standard */
+.puzzle-main-workspace {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  max-width: 1680px;
+  margin: 0 auto;
+}
+
+@media (min-width: 1024px) {
+  .puzzle-main-workspace {
+    display: grid !important;
+    grid-template-columns: 42fr 58fr !important;
+    gap: 20px !important;
+    height: calc(100vh - 88px) !important;
+    overflow: hidden !important;
+  }
+}
+
+.puzzle-left-column {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 0;
+  height: 100%;
+  background: rgba(255, 253, 247, 0.35);
+  border: 2px solid #E5D39B;
+  border-radius: 32px;
+  padding: 12px;
+  box-sizing: border-box;
+}
+
+.puzzle-problem-card {
+  flex: 0 0 auto;
+  background: #FFFDF7;
+  border-radius: 24px;
+  border: 2px solid #E6D7A8;
+  box-shadow: 0 5px 0 #D8C690;
+  padding: 14px 18px;
+  box-sizing: border-box;
+}
+
+.puzzle-minigame-card {
+  flex: 1 1 0;
+  min-height: 0;
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+}
+
+.puzzle-right-column {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 0;
+  height: 100%;
+}
+
+.puzzle-code-stage {
+  flex: 1.25 1 0;
+  min-height: 0;
+  background: #2D2417;
+  border-radius: 28px;
+  border: 3px solid #4A3C28;
+  box-shadow: 0 7px 0 #1F180F;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.puzzle-options-dock {
+  flex: 0.95 1 0;
+  min-height: 0;
+  background: #FFFDF7;
+  border-radius: 28px;
+  border: 2px solid #E6D7A8;
+  box-shadow: 0 6px 0 #D8C690;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
