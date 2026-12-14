@@ -5,12 +5,13 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && tsc -p tsconfig.worker.json --noEmit && vite build",
     "preview": "vite preview"
   },
   "dependencies": {
     "clsx": "^2.1.1",
     "framer-motion": "^14.12.0",
+    "hono": "^5.0.3",
     "lucide-react": "^1.16.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
@@ -19,6 +20,7 @@
     "three": "^0.174.0"
   },
   "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261211.1",
     "@types/node": "^22.13.9",
     "@types/react": "^19.0.10",
     "@types/react-dom": "^19.0.4",
