@@ -187,14 +187,6 @@ export const App: React.FC = () => {
   const is3D = location.pathname === '/' || location.pathname === '/landing' || location.pathname === '/login';
   const isLogin = location.pathname === '/login';
 
-  const handleResetDemo = () => {
-    localStorage.removeItem('nova_onboarded');
-    localStorage.removeItem('nova_user_prefs');
-    localStorage.removeItem('nova_active_track');
-    localStorage.removeItem('nova_unlocked_level');
-    navigate('/onboarding');
-  };
-
   return (
     <div className="relative h-screen w-full bg-[#FFF5B8] overflow-hidden select-none">
       {/* =========================================================================
@@ -228,7 +220,6 @@ export const App: React.FC = () => {
           element={
             <div className="relative z-10 h-screen w-full overflow-y-auto">
               <Home
-                onResetDemo={handleResetDemo}
                 onNavigateLanding={() => navigate('/')}
               />
             </div>

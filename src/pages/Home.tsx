@@ -3,7 +3,6 @@ import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   loadProgress,
-  resetAllProgress,
   awardPracticeXp,
   isCourseComplete,
   NovaProgress,
@@ -27,7 +26,6 @@ import { QuestsDashboard, DailyQuestReward } from '../components/dashboard/Quest
 import {
   LeagueDashboard,
   resolveActiveLeagueTier,
-  LEAGUE_TIER_STORAGE_KEY,
   LEAGUE_TIER_CONFIG,
   LEAGUE_TIER_ORDER,
 } from '../components/dashboard/LeagueDashboard';
@@ -47,7 +45,6 @@ import {
   Clock,
   Heart,
   Shield,
-  RotateCcw,
   Bug,
   Binary,
   Timer,
@@ -66,7 +63,6 @@ import { LeagueCrest, LeagueTier } from '../components/ui/LeagueCrest';
 import { KodapopWordmark } from '../components/ui/KodapopWordmark';
 
 interface HomeProps {
-  onResetDemo?: () => void;
   onNavigateLanding?: () => void;
 }
 
@@ -162,7 +158,7 @@ const GARDEN_STAGE_NODES = [
   { stepIndex: 4, leftPercent: '50%', topPercent: '91.91%', side: 'right' as const },
 ];
 
-export const Home: React.FC<HomeProps> = ({ onResetDemo: _onResetDemo, onNavigateLanding }) => {
+export const Home: React.FC<HomeProps> = ({ onNavigateLanding }) => {
   const navigate = useNavigate();
   const [activeTrack, setActiveTrack] = useState<string>('Python');
   const [activeTab, setActiveTab] = useState<TabType>('learn');
@@ -174,7 +170,6 @@ export const Home: React.FC<HomeProps> = ({ onResetDemo: _onResetDemo, onNavigat
 
   // Persistent progression engine state (Examples 51–53)
   const [progress, setProgress] = useState<NovaProgress>(() => loadProgress());
-  const [resetConfirmStep, setResetConfirmStep] = useState<number>(0);
 
   const unlockedLevel = progress.unlockedLevel || 1;
   const totalXP = Number(progress.totalXP) || 0;
@@ -518,34 +513,6 @@ export const Home: React.FC<HomeProps> = ({ onResetDemo: _onResetDemo, onNavigat
     }
   };
 
-  const handleDevReset = (e?: React.MouseEvent) => {
-    if (e) {
-      e.preventDefault();
-      e.stopPropagation();
-    }
-    if (resetConfirmStep === 0) {
-      setResetConfirmStep(1);
-      showToast('Tap again to confirm reset');
-      setTimeout(() => setResetConfirmStep(0), 4000);
-    } else {
-      const cleanProgress = resetAllProgress();
-      try {
-        localStorage.removeItem(LEAGUE_TIER_STORAGE_KEY);
-        window.dispatchEvent(new CustomEvent('kodapop-league-updated', { detail: 'bronze' }));
-      } catch {
-        // Ignore storage errors
-      }
-      setActiveLeagueTier('bronze');
-      setProgress(cleanProgress);
-      setUserSeed(getOrCreateUserSeed());
-      setGems(50);
-      setHearts(5);
-      setSelectedGardenLevel(null);
-      setResetConfirmStep(0);
-      showToast('Progression reset to Level 1');
-    }
-  };
-
   // 5 Navigation Tabs Configuration
   const NAV_TABS: { id: TabType; label: string; icon: React.FC<{ className?: string }> }[] = [
     { id: 'learn', label: 'Learn', icon: BookOpen },
@@ -722,24 +689,6 @@ export const Home: React.FC<HomeProps> = ({ onResetDemo: _onResetDemo, onNavigat
               );
             })}
           </nav>
-        </div>
-
-        {/* Bottom: Dev Reset Button (Example 72) */}
-        <div className="pt-4 border-t border-white/60 space-y-2">
-          <button
-            type="button"
-            onClick={(e) => {
-              e.preventDefault();
-              e.stopPropagation();
-              handleDevReset(e);
-            }}
-            className="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-full bg-white/40 hover:bg-white/80 text-rose-700 font-mono font-bold text-[11px] border border-white/60 cursor-pointer active:scale-95 transition-all shadow-sm"
-          >
-            <RotateCcw className="w-3.5 h-3.5" />
-            <span>
-              {resetConfirmStep === 0 ? 'Reset Progress (Dev)' : '⚠️ Tap again to confirm reset'}
-            </span>
-          </button>
         </div>
       </aside>
 

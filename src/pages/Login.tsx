@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowLeft, UserPlus, UserCheck } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import { playUiTick } from '../utils/soundEngine';
 import { loadProgress } from '../utils/progressionStore';
 import { KodapopWordmark } from '../components/ui/KodapopWordmark';
@@ -43,7 +43,7 @@ export const Login: React.FC<LoginProps> = ({
     }
   };
 
-  const handleSimulateNewUser = () => {
+  const handleNewUserAuth = () => {
     playUiTick();
     try {
       localStorage.removeItem('nova_onboarded');
@@ -55,7 +55,7 @@ export const Login: React.FC<LoginProps> = ({
     onNavigateOnboarding();
   };
 
-  const handleSimulateReturningUser = () => {
+  const handleReturningUserAuth = () => {
     playUiTick();
     try {
       ensureAuthSession();
@@ -157,31 +157,6 @@ export const Login: React.FC<LoginProps> = ({
                   Wrong email? Try again
                 </button>
               </div>
-
-              {/* Temporary Frontend Testing Triggers */}
-              <div className="pt-4 border-t border-white/60 mt-4 space-y-2">
-                <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#5A451E]/70 text-center">
-                  ⚡ Dev Flow Simulator
-                </div>
-                <div className="grid grid-cols-1 gap-2">
-                  <button
-                    type="button"
-                    onClick={handleSimulateNewUser}
-                    className="w-full bg-[#FFF0DB] hover:bg-white text-[#38290E] font-mono font-bold text-xs py-3 px-3.5 rounded-[18px] border-2 border-[#FF9B54]/50 shadow-[0_4px_0_#D97D36] transition-all cursor-pointer text-center active:translate-y-0.5 flex items-center justify-center gap-2"
-                  >
-                    <UserPlus className="w-4 h-4 text-[#FF9B54]" />
-                    <span>Simulate New User Login →</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={handleSimulateReturningUser}
-                    className="w-full bg-[#38290E] hover:bg-[#4A3B18] text-white font-mono font-bold text-xs py-3 px-3.5 rounded-[18px] shadow-[0_4px_0_#1E1504] transition-all cursor-pointer text-center active:translate-y-0.5 flex items-center justify-center gap-2"
-                  >
-                    <UserCheck className="w-4 h-4 text-[#FF9B54]" />
-                    <span>Simulate Returning User →</span>
-                  </button>
-                </div>
-              </div>
             </motion.div>
           ) : (
             /* =========================================================================
@@ -202,7 +177,7 @@ export const Login: React.FC<LoginProps> = ({
               <div className="space-y-0">
                 {/* Google Button (Primary Social) */}
                 <button
-                  onClick={handleSimulateReturningUser}
+                  onClick={handleReturningUserAuth}
                   type="button"
                   className="w-full bg-[#FFFAF0] hover:bg-white active:translate-y-0.5 text-[#4A3B18] font-bold py-3.5 rounded-[20px] border border-white shadow-[0_6px_0_#DDCAB3,0_10px_20px_-4px_rgba(180,105,50,0.15)] transition-all mb-3.5 flex items-center justify-center gap-3 cursor-pointer"
                 >
@@ -217,7 +192,7 @@ export const Login: React.FC<LoginProps> = ({
 
                 {/* GitHub Button */}
                 <button
-                  onClick={handleSimulateNewUser}
+                  onClick={handleNewUserAuth}
                   type="button"
                   className="w-full bg-[#38290E] hover:bg-[#4A3B18] active:translate-y-0.5 text-white font-bold py-3.5 rounded-[20px] shadow-[0_6px_0_#1E1504,0_10px_20px_-4px_rgba(30,21,4,0.3)] transition-all mb-6 flex items-center justify-center gap-3 cursor-pointer"
                 >
@@ -300,27 +275,9 @@ export const Login: React.FC<LoginProps> = ({
               </form>
 
               {/* Footer */}
-              <p className="text-xs font-bold text-[#5A451E] text-center mb-3">
+              <p className="text-xs font-bold text-[#5A451E] text-center">
                 New here? Entering your email automatically creates your account.
               </p>
-
-              {/* Dev Simulator Trigger Pills directly in State A */}
-              <div className="pt-3 border-t border-[#DDCAB3]/60 flex items-center justify-center gap-2 text-[10px] font-mono">
-                <button
-                  type="button"
-                  onClick={handleSimulateNewUser}
-                  className="px-2.5 py-1 rounded-full bg-white/60 hover:bg-white text-[#4A3B18] font-bold border border-white cursor-pointer active:scale-95 transition-all"
-                >
-                  ⚡ Test: New User
-                </button>
-                <button
-                  type="button"
-                  onClick={handleSimulateReturningUser}
-                  className="px-2.5 py-1 rounded-full bg-[#38290E] hover:bg-[#4A3B18] text-white font-bold cursor-pointer active:scale-95 transition-all"
-                >
-                  ⚡ Test: Returning
-                </button>
-              </div>
             </>
           )}
         </motion.div>
